@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Available Pages</h3>
+    <ul>
+      <% pages.forEach(p => { %>
+        <li><a class="btn link" href="/p<%= p.route %>"><%= p.page_name %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Welcome</h3>
+    <p>Select a page on the left to view records and add new ones.</p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

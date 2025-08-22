@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<div class="grid grid-2">
+  <div class="card">
+    <h3><%= page.page_name %> — Add Record</h3>
+    <form method="post" action="/p<%= page.route %>" class="grid">
+      <% fields.forEach(f => { %>
+        <label class="<%= f.field_type==='textarea' ? 'full' : '' %>">
+          <%= f.field_label %>
+          <% if (f.field_type === 'textarea') { %>
+            <textarea name="<%= f.field_name %>" rows="3" <%= f.is_required?'required':'' %> placeholder="<%= f.field_description||'' %>"></textarea>
+          <% } else if (f.field_type === 'select') { %>
+            <select name="<%= f.field_name %>">
+              <option value="">-- select --</option>
+              <!-- Admin can later enhance to populate options via a lookup table -->
+              <option>Option A</option><option>Option B</option>
+            </select>
+          <% } else if (f.field_type === 'checkbox') { %>
+            <input type="checkbox" name="<%= f.field_name %>" value="1" />
+          <% } else { %>
+            <input type="<%= f.field_type==='number'?'number':(f.field_type==='date'?'date':(f.field_type==='email'?'email':'text')) %>" name="<%= f.field_name %>" <%= f.is_required?'required':'' %> placeholder="<%= f.field_description||'' %>" />
+          <% } %>
+        </label>
+      <% }) %>
+      <button class="btn" type="submit">Create</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Records</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <% fields.forEach(f => { %><th><%= f.field_label %></th><% }) %>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(r => { %>
+          <tr>
+            <td><%= r.id %></td>
+            <% fields.forEach(f => { %><td><%= r[f.field_name] %></td><% }) %>
+            <td>
+              <form method="post" action="/p<%= page.route %>/<%= r.id %>/delete">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h2>Login</h2>
+  <form method="post" action="/login" class="grid">
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p class="muted">Use credential details from Readme File</p>
+</div>
+<%- include('../partials/footer') %>

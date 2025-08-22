@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<div class="grid">
+  <div class="card">
+    <h3>Edit Page</h3>
+    <p><strong>Name:</strong> <%= page.page_name %></p>
+    <p><strong>Route:</strong> <code><%= page.route %></code></p>
+    <p><strong>Table:</strong> <code><%= page.table_name %></code></p>
+    <form method="post" action="/admin/pages/<%= page.id %>/visibility">
+      <label class="row">
+        <input type="checkbox" name="is_visible" value="1" <%= page.is_visible ? 'checked' : '' %> />
+        Visible to users
+      </label>
+      <button class="btn" type="submit">Update Visibility</button>
+    </form>
+    <form method="post" action="/admin/pages/<%= page.id %>/sync">
+      <button class="btn outline" type="submit">Sync Table Now</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Add Field</h3>
+    <form method="post" action="/admin/pages/<%= page.id %>/fields" class="grid grid-2">
+      <label>Field Name<input name="field_name" required placeholder="item_name"></label>
+      <label>Field Label<input name="field_label" required placeholder="Item Name"></label>
+      <label>Type
+        <select name="field_type">
+          <option>text</option><option>textarea</option><option>number</option><option>date</option>
+          <option>select</option><option>checkbox</option><option>email</option>
+        </select>
+      </label>
+      <label>Default<input name="default_value" placeholder="Optional"></label>
+      <label><input type="checkbox" name="is_primary_key" value="1"> Primary Key</label>
+      <label><input type="checkbox" name="is_required" value="1"> Required</label>
+      <label><input type="checkbox" name="is_indexed" value="1"> Indexed</label>
+      <label><input type="checkbox" name="is_used_for_stats" value="1"> Use in stats</label>
+      <label><input type="checkbox" name="is_used_for_search" value="1" checked> Use in search</label>
+      <label>Validation Rules (JSON)<textarea name="validation_rules" rows="3" placeholder='{"min":1,"max":50}'></textarea></label>
+      <label>Success Message<input name="success_message"></label>
+      <label>Failure Message<input name="failure_message"></label>
+      <label>Description<input name="field_description"></label>
+      <div class="full"><button class="btn" type="submit">Add Field</button></div>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <h3>Fields</h3>
+  <table>
+    <thead><tr><th>Name</th><th>Label</th><th>Type</th><th>Required</th><th>PK</th></tr></thead>
+    <tbody>
+    <% fields.forEach(f => { %>
+      <tr>
+        <td><code><%= f.field_name %></code></td>
+        <td><%= f.field_label %></td>
+        <td><%= f.field_type %></td>
+        <td><%= f.is_required ? 'Yes' : 'No' %></td>
+        <td><%= f.is_primary_key ? 'Yes' : 'No' %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Page Builder</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<nav class="topbar">
+  <div class="brand">Dynamic Page Builder By-Aditya Jadhav</div>
+  <div class="spacer"></div>
+  <% if (currentUser) { %>
+    <div>Hi, <%= currentUser.name %> (<%= currentUser.role %>)</div>
+    <a href="/logout" class="btn">Logout</a>
+  <% } %>
+</nav>
+<div class="container">
+  <% if (flash.error && flash.error.length) { %>
+    <div class="alert error"><%= flash.error.join('<br/>') %></div>
+  <% } %>
+  <% if (flash.success && flash.success.length) { %>
+    <div class="alert success"><%= flash.success.join('<br/>') %></div>
+  <% } %>
